@@ -327,6 +327,7 @@
     }
 
     /* 各セクションタイトル画像を同じ拡大率に（基準: works_moji 55px） */
+    .section-title-img[alt="Voice"]   { height: clamp(1.14rem, 2.40vw, 1.68rem); }
     .section-title-img[alt="About"]   { height: clamp(1.12rem, 2.36vw, 1.65rem); }
     .section-title-img[alt="Price"]   { height: clamp(1.49rem, 3.14vw, 2.20rem); }
     .section-title-img[alt="Contact"] { height: clamp(0.87rem, 1.83vw, 1.28rem); }
@@ -531,6 +532,71 @@
     }
 
     .work-credit a:hover { opacity: 0.6; }
+
+    /* ─── Voice（企業案件とクライアントの声） ─── */
+    #voice .section { padding-top: 3rem; padding-bottom: 3rem; }
+
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem 1.6rem;
+    }
+
+    .voice-img-wrap {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      margin-bottom: 0.9rem;
+      background: #e8e8e8;
+    }
+
+    .voice-card { cursor: zoom-in; }
+
+    .voice-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* コメント本文：下に手描きのフキダシ線（.voice-line）が入る */
+    .voice-quote {
+      margin-top: 1.2rem;
+      text-align: center; /* 改行を入れて中央揃え */
+      padding: 0 calc(0.4rem + 1em); /* 左右を1文字ずつ詰める */
+      font-family: var(--font-ja);
+      font-weight: 400;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      line-height: 1.9;
+      color: var(--black);
+    }
+
+    /* 段落のあいだを少しあける */
+    .voice-quote p + p { margin-top: 0.8em; }
+
+    .voice-line {
+      display: block;
+      width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+      height: auto;
+      margin-top: 0.3rem;
+      opacity: 0.8;
+    }
+
+    .voice-person {
+      margin-top: 0.4rem;
+      font-family: var(--font-ja);
+      font-weight: 300;
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      color: var(--mid);
+      text-align: right;
+    }
+
+    @media (max-width: 860px) {
+      .voice-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
 
     /* ─── About ─── */
     #about { }
@@ -1229,6 +1295,60 @@
       </div>
       <div class="section-cta reveal">
         <a class="btn-cta" href="#contact">相談してみる</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Voice ── -->
+  <section id="voice">
+    <div class="section">
+      <div class="section-header reveal">
+        <h2 class="section-title"><img src="images/ui/voice_moji.png" alt="Voice" class="section-title-img" /></h2>
+      </div>
+      <div class="voice-grid">
+        <article class="voice-card reveal">
+          <div class="voice-img-wrap">
+            <img src="images/works/voice_realestate_dm.jpg" alt="不動産会社のDM" loading="lazy" style="transform: scale(1.05);" />
+          </div>
+          <h3 class="work-title">不動産会社</h3>
+          <p class="work-cat">DM / postcard</p>
+          <p class="work-desc">デザインだけではなく、依頼時のゴールにあわせ、DMの形状やサイズ、印刷会社の「DMまるごとセット」を利用した発送方法までを提案。</p>
+          <blockquote class="voice-quote">
+            <p>イメージ通りで大満足です！</p>
+            <p>「HPとの整合性を重視しましょう」と<br>ご提案いただき、パート的な請負いではなく、<br>こちらの利益を親身になって<br>考えていただきました。</p>
+            <p>リサーチできていなかった、<br>効率的でリーズナブルな発送方法を<br>ご提案いただき、大変助かりました。<br>また入稿作業まで丁寧に伴走いただき、<br>とても心強かったです。</p>
+          </blockquote>
+          <img class="voice-line" src="images/ui/voice_line_01.png" alt="" aria-hidden="true" />
+          <p class="voice-person">不動産会社 Y様</p>
+        </article>
+        <article class="voice-card reveal" data-more="images/works/voice_event_quiz_01.jpg,images/works/voice_event_quiz_03.jpg">
+          <div class="voice-img-wrap">
+            <img src="images/works/voice_event_quiz_02.jpg" alt="ミニクイズラリーの看板と子ども" loading="lazy" style="transform: scale(1.05); object-position: center 65%;" />
+          </div>
+          <h3 class="work-title">イベント運営会社</h3>
+          <p class="work-cat">event / quiz rally</p>
+          <p class="work-desc">ショッピングモールで開催されたクイズラリー。テーマはメキシコの「死者の日」。クイズのポスター、回答用紙、解説、地図まで全ての世界観を統一。</p>
+          <blockquote class="voice-quote">
+            <p>ざっくりとしたイメージを伝えただけなのに、<br>想像以上の形にしてくれ、さらに<br>「こうしたら、もっとよくなる！」と<br>提案してくれたのもうれしかったです。</p>
+            <p>印刷会社の入稿ルールまで確認して下さり、<br>終始、安心してお任せできました。<br>周りからの評判もよく、<br>お願いして本当によかったです。</p>
+          </blockquote>
+          <img class="voice-line" src="images/ui/voice_line_02.png" alt="" aria-hidden="true" />
+          <p class="voice-person">イベント運営会社 I様</p>
+        </article>
+        <article class="voice-card reveal" data-more="images/works/flyer_mock_02.jpg,images/works/flyer_mock_03.jpg">
+          <div class="voice-img-wrap">
+            <img src="images/works/flyer_mock_01.jpg" alt="コミュニティイベントの告知チラシ" loading="lazy" />
+          </div>
+          <h3 class="work-title">コミュニティ運営会社</h3>
+          <p class="work-cat">flyer / event</p>
+          <p class="work-desc">マンション住民向けのコミュニティイベントの告知チラシを継続して制作。マルシェ、防災セミナー、ワイン会など、テーマごとにトーンを変えて。</p>
+          <blockquote class="voice-quote">
+            <p>毎回、イベントのテーマに合わせた<br>イラストや色づかいで<br>イベントの楽しさや雰囲気が伝わり、<br>「参加してみたい」と感じられる<br>デザインに仕上げていただいています。</p>
+            <p>実際に、制作をお願いするようになってから<br>イベントへの参加者も増えており、<br>デザインの力が集客にもつながっていることを<br>実感しています。</p>
+          </blockquote>
+          <img class="voice-line" src="images/ui/voice_line_01.png" alt="" aria-hidden="true" />
+          <p class="voice-person">コミュニティ運営会社 S様</p>
+        </article>
       </div>
     </div>
   </section>

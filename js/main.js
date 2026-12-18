@@ -129,7 +129,8 @@ if (lb) {
     render();
   };
 
-  workCards.forEach(card => {
+  /* Voice cards open in the same lightbox, but stay out of the tab filter */
+  document.querySelectorAll('.work-card, .voice-card').forEach(card => {
     /* Links inside a card (illustrator credits) go to their page, not the lightbox */
     card.addEventListener('click', e => {
       if (!e.target.closest('a')) open(card);
